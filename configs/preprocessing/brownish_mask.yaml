@@ -1,0 +1,15 @@
+# @package _global_
+
+mpp: ???
+apply_morphology: false
+morph_disc_factor: 5
+max_concurrent: 4
+artifact_path: brownish_masks
+
+metadata:
+  run_name: Brownish Masks ${dataset.name}
+  description: Brownish mask generation for ${dataset.name}
+  hyperparams:
+    mpp: ${mpp}
+    apply_morphology: ${apply_morphology}
+    morph_disc_factor: ${morph_disc_factor}

@@ -1,0 +1,50 @@
+# @package _global_
+uris:
+  # ----------------------------------------------------------------
+  # train embeddings
+  # ----------------------------------------------------------------
+  train_embeddings:
+    prov_gigapath:
+      level1: ???
+      level2: ???
+      level3: ???
+    uni2_h:
+      level1: ???
+      level2: ???
+      level3: ???
+    virchow2:
+      level1: ???
+      level2: ???
+      level3: ???
+  # ----------------------------------------------------------------
+  # validation embeddings
+  # ----------------------------------------------------------------
+  val_embeddings:
+    prov_gigapath:
+      level1: ???
+      level2: ???
+      level3: ???
+    uni2_h:
+      level1: ???
+      level2: ???
+      level3: ???
+    virchow2:
+      level1: ???
+      level2: ???
+      level3: ???
+  # ----------------------------------------------------------------
+  # Test embeddings
+  # ----------------------------------------------------------------
+  test_embeddings:
+    prov_gigapath:
+      level1: ???
+      level2: ???
+      level3: ???
+    uni2_h:
+      level1: ???
+      level2: ???
+      level3: ???
+    virchow2:
+      level1: ???
+      level2: ???
+      level3: ???

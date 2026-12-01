@@ -1,0 +1,34 @@
+defaults:
+  - hydra: default
+  - logger: mlflow
+  - /data/datasets@data.test: tile_embeddings/tile_embeddings
+  - /data/embeddings/uris
+  - _self_
+
+seed: ???
+mode: test
+checkpoint: ???
+foundation: ???
+level: ???
+mil_type: abmil  # max_pooling | abmil | transmil | clam
+embeddings_uri: ${uris.test_embeddings.${key:${foundation}}.${level}}
+
+trainer: {}
+
+data:
+  batch_size: ???
+  num_workers: ???
+
+model:
+  _target_: lymph_nodes.mil.LymphNodesMIL
+  mil_type: ${mil_type}
+  foundation: ${foundation}
+  metrics_threshold: ???
+
+metadata:
+  experiment_name: 'Lymph Nodes'
+  run_name: '🧪 Test: ${foundation} ${level}'
+  description: 'MIL Test for Lymph Node Metastasis'
+  hyperparams:
+    foundation: ${foundation}
+    level: ${level}

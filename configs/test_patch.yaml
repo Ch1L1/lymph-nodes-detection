@@ -1,0 +1,40 @@
+# @package _global_
+
+defaults:
+  - hydra: default
+  - logger: mlflow
+  - /data/datasets@data.test: tile_embeddings/tile_embeddings
+  - /data/embeddings/uris
+  - _self_
+
+seed: ???
+mode: test
+checkpoint: ???
+foundation: ???
+level: ???
+
+embeddings_uri: ${uris.test_embeddings.${key:${foundation}}.${level}}
+
+trainer: {}
+
+data:
+  batch_size: ???
+  num_workers: ???
+
+model:
+  _target_: lymph_nodes.patch_mlp.PatchMLP
+  foundation: ${foundation}
+  loss: focal   # or BCE
+  focal_alpha: ???
+  focal_gamma: ???
+  hidden_dims: [512, 256]
+  dropout: 0.25
+  metrics_threshold: ???
+
+metadata:
+  experiment_name: 'Lymph Nodes'
+  run_name: '🧪 Patch MLP Test: ${foundation} ${level}'
+  description: 'Patch-based MLP baseline test for lymph node metastasis detection'
+  hyperparams:
+    foundation: ${foundation}
+    level: ${level}

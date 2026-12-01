@@ -1,0 +1,8 @@
+# @package _global_
+
+dataset:
+  institute: ???
+  name: ???
+  slides:
+    _target_: preprocessing.data_source.ListDataSource
+    paths: ???

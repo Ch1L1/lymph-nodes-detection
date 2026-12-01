@@ -1,0 +1,9 @@
+job:
+  name: report
+  chdir: true
+
+run:
+  dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+help:
+  app_name: Experiment Report

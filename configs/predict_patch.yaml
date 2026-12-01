@@ -1,0 +1,45 @@
+# @package _global_
+# Patch-based MLP baseline — predict / heatmap generation.
+
+defaults:
+  - hydra: default
+  - logger: mlflow
+  - /data/embeddings/uris
+  - _self_
+
+seed: ???
+mode: predict
+
+foundation: ???
+level: ???
+checkpoint: ???
+embeddings_uri: ???
+level_downsample: ???
+
+trainer:
+  callbacks:
+    - _target_: postprocessing.heatmap.HeatmapWriter
+      dest: /mnt/projects/lymph_nodes/heatmaps/testing//${now:%Y-%m-%d_%H-%M-%S}
+      level_downsample: ${level_downsample}
+      manifest_paths: ${embeddings_uri}
+
+data:
+  batch_size: ???
+  num_workers: ???
+  predict:
+    _target_: lymph_nodes.data.datasets.tile_embeddings.TileEmbeddingsDataset
+    paths: ${embeddings_uri}
+    metastazis_threshold: ???
+
+model:
+  _target_: lymph_nodes.patch_mlp.PatchMLP
+  foundation: ${foundation}
+  metrics_threshold: ???
+
+metadata:
+  experiment_name: 'Lymph Nodes'
+  run_name: '🔮 Patch MLP Predict: ${foundation} ${level}'
+  description: 'Patch-based MLP baseline heatmap generation for lymph node metastasis detection'
+  hyperparams:
+    foundation: ${foundation}
+    level: ${level}

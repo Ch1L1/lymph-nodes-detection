@@ -1,0 +1,27 @@
+# @package reporter
+defaults:
+  - save: mlflow_standalone_run
+
+title: ???
+
+background:
+  _target_: report.masks.SlideRetriever
+  paths: 
+      ???
+  layer_name: background
+
+mask_retrievers:
+  - _target_: report.masks.DriveMasksRetriever
+    dir_name: ???
+    layer_name: Classification Heatmap
+    shader_conf:
+      type: heatmap
+      modifiable: true
+      color: "#FF0000"
+      opacity: 0.5
+
+save:
+  metadata:
+    experiment_name: "Lymph Nodes"
+    run_name: '📊 Report: ${title}'
+    description: "Report"

@@ -1,0 +1,6 @@
+# @package _global_
+
+defaults:
+  - /data/tiled/tiled_data
+  - /preprocessing/tile_encoder/gigapath
+  - _self_

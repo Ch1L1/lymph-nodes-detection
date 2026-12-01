@@ -1,0 +1,4 @@
+_target_: lymph_nodes.data.datasets.TileEmbeddingsDataset
+paths: []
+uris: ${embeddings_uri}
+metastazis_threshold: ???

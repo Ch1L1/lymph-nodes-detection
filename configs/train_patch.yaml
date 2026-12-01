@@ -1,0 +1,103 @@
+# @package _global_
+
+defaults:
+  - hydra: default
+  - logger: mlflow
+  # ------------------------------------------------------------------
+  # 5-class sampling: positive, FNBrno brownish, MMCI brownish,
+  # FNBrno non-brownish, MMCI non-brownish
+  # ------------------------------------------------------------------
+  - /data/datasets@data.train_pos: tile_embeddings/tile_embeddings
+  - /data/datasets@data.train_fnbrno_brownish: tile_embeddings/tile_embeddings
+  - /data/datasets@data.train_mmci_brownish: tile_embeddings/tile_embeddings
+  - /data/datasets@data.train_fnbrno_non_brownish: tile_embeddings/tile_embeddings
+  - /data/datasets@data.train_mmci_non_brownish: tile_embeddings/tile_embeddings
+  - /data/datasets@data.val: tile_embeddings/tile_embeddings
+  - /data/embeddings/uris
+  - _self_
+
+seed: ???
+mode: fit
+checkpoint: null
+foundation: ???
+level: ???
+level_downsample: ???
+
+source_tracking_uri: null
+
+embeddings_uri: ${uris.train_pos.${key:${foundation}}.${level}}
+
+trainer:
+  enable_checkpointing: true
+  max_epochs: 10
+  log_every_n_steps: 100
+  callbacks:
+    - _target_: lightning.pytorch.callbacks.TQDMProgressBar
+      refresh_rate: 1
+    - _target_: lightning.pytorch.callbacks.ModelCheckpoint
+      save_top_k: 2
+      monitor: val/AUC
+      mode: max
+    - _target_: lightning.pytorch.callbacks.EarlyStopping
+      monitor: val/AUC
+      mode: max
+      patience: 10
+    - _target_: postprocessing.heatmap.ValHeatmapCallback
+      dest: val_heatmaps
+      batch_size: ${data.batch_size}
+      num_workers: ${data.num_workers}
+      level_downsample: ${level_downsample}
+      manifest_paths: ${embeddings_uri}
+
+data:
+  batch_size: ???
+  num_workers: ???
+  kfold_splits: ???
+  k: null
+  pos_weight: ???
+  sampler_num_samples: ???
+  
+  use_5class_sampler: true
+  pos_weight_5class: ???              # target: 50% positive samples
+  fnbrno_brownish_weight: ???         # target: 15% FNBrno brownish negative
+  mmci_brownish_weight: ???           # target: 15% MMCI brownish negative
+  fnbrno_non_brownish_weight: ???     # target: 10% FNBrno non-brownish negative
+  mmci_non_brownish_weight: ???       # target: 10% MMCI non-brownish negative
+  
+  train_pos:
+    paths: ${uris.train_pos.${key:${foundation}}.${level}}
+    
+  train_fnbrno_brownish:
+    paths: ${uris.train_fnbrno_brownish.${key:${foundation}}.${level}}
+    
+  train_mmci_brownish:
+    paths: ${uris.train_mmci_brownish.${key:${foundation}}.${level}}
+    
+  train_fnbrno_non_brownish:
+    paths: ${uris.train_fnbrno_non_brownish.${key:${foundation}}.${level}}
+    
+  train_mmci_non_brownish:
+    paths: ${uris.train_mmci_non_brownish.${key:${foundation}}.${level}}
+
+  val:
+    paths: ${uris.val_embeddings.${key:${foundation}}.${level}}
+
+model:
+  _target_: lymph_nodes.patch_mlp.PatchMLP
+  foundation: ${foundation}
+  hidden_dims: [512, 256]
+  dropout: 0.25
+  lr: ???
+  loss: focal          # "bce" or "focal"
+  pos_weight: ???
+  focal_alpha: ???
+  focal_gamma: ???
+  metrics_threshold: ???
+
+metadata:
+  experiment_name: 'Lymph Nodes'
+  run_name: '🏋️‍♂️ Patch MLP: ${foundation} ${level}'
+  description: 'Patch-based MLP for lymph node metastasis detection'
+  hyperparams:
+    foundation: ${foundation}
+    level: ${level}
